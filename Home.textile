@@ -1,5 +1,3 @@
-Welcome to the Behemoth wiki!
-
 "How to compile Behemoth":http://wiki.github.com/jnioche/behemoth/behemothcompilation
 
 "How to use Behemoth":http://wiki.github.com/jnioche/behemoth/howto
