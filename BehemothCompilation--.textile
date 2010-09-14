@@ -6,6 +6,8 @@ Make sure you have Java installed and have defined $JAVA_HOME in your environmen
 
 Make sure ANT is installed
 
-Run ant job in the Behemoth directory
+Run *ant job* in the Behemoth directory
 
 Copy the behemoth job file to Hadoop (optional) 
+
+Note : the dependencies for Hadoop, Tika and UIMA are managed with IVY. You will need an internet connection in order to be able to download them.
