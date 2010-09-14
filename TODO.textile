@@ -1,0 +1,15 @@
+h1. TODO
+
+    * UIMA : wrap UIMA CAs into a simple module to be used on and out of a Mapper
+    * UIMA / GATE : convert Behemoth annotations into native GATE / UIMA annotations for input
+    * documentation : detail document format
+    * HBase : port to HBase
+          o using http://github.com/enis/gora ? 
+    * Avro Mapper : Read input such as http://bixolabs.com/2010/04/21/first-sample-of-public-terabyte-dataset/
+    * Cascading : write Cascading pipes around the GATEProcessor / UIMAProcessor
+          o write input converters as pipes or taps 
+
+less urgent
+
+    * UIMA / GATE : allow mapping from original annotation type to custom name for this type (e.g. long UIMA type name to shorter one)
+    * UIMA / GATE : allow mapping from original feature name/value to custom name / value 
