@@ -6,7 +6,7 @@ Make sure you have Java installed and have defined $JAVA_HOME in your environmen
 
 Make sure ANT is installed
 
-Run *ant job* in the Behemoth directory
+Run *ant test* then *ant job* from the Behemoth directory.
 
 Copy the behemoth job file to Hadoop (optional) 
 
