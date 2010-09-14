@@ -1,5 +1,3 @@
-h1. TODO
-
     * UIMA : wrap UIMA CAs into a simple module to be used on and out of a Mapper
     * UIMA / GATE : convert Behemoth annotations into native GATE / UIMA annotations for input
     * documentation : detail document format
