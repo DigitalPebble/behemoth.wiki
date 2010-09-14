@@ -1,1 +1,9 @@
 Welcome to the Behemoth wiki!
+
+"How to compile Behemoth":http://wiki.github.com/jnioche/behemoth/behemothcompilation
+
+"How to use Behemoth":http://wiki.github.com/jnioche/behemoth/howto
+
+"Description of the Sandbox":http://wiki.github.com/jnioche/behemoth/sandbox
+
+"Papers and talks":http://wiki.github.com/jnioche/behemoth/papers-and-talks
