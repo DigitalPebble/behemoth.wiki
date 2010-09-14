@@ -4,27 +4,29 @@ Assuming that you have a 0.19.x (or later) Hadoop cluster up and running in dist
 
 For Hadoop 0.20.x you may need to specify in hadoop-env.sh :
 
-export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl"
+bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl"
 
 Note that Behemoth relies on Hadoop's DistributedCache? and won't run in local mode.
 Convert the documents to the Behemoth format
 
-./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.util.CorpusGenerator? /localPath/corpus /data/behe-1 -mime text/plain
+bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.util.CorpusGenerator? /localPath/corpus /data/behe-1 -mime text/plain
+
 Push the GATE app to HDFS
+bc. ./hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
 
-./hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
 Push the UIMA app to HDFS
+bc. ./hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer.pear /apps/WhitespaceTokenizer.pear
 
-./hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer?.pear /apps/WhitespaceTokenizer?.pear
-Edit the behemoth-site.xml file
+Edit the behemoth-site.xml file and store it in your Hadoop/conf directory
 
-and store it in your Hadoop/conf directory
 Run Behemoth with a GATE app on the corpus
 
-./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.gate.GATEDriver /data/behe-1 /data/behe-2 /apps/ANNIE.zip
+bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.gate.GATEDriver /data/behe-1 /data/behe-2 /apps/ANNIE.zip
+
 Run Behemoth with a UIMA app on the corpus
 
-./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.uima.UIMADriver /data/behe-1 /data/behe-2 /apps/WhitespaceTokenizer?.pear
-Check the output
+bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.uima.UIMADriver /data/behe-1 /data/behe-2 /apps/WhitespaceTokenizer.pear
 
-./hadoop fs -libjars behemoth-0.1.job -text /behe-2/part-00000 | more 
+Check the output with
+
+bc. ./hadoop fs -libjars behemoth-0.1.job -text /behe-2/part-00000 | more 
