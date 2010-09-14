@@ -1,0 +1,11 @@
+Edit build.properties and point to your local GATE directory
+
+| gate.home = /path_to_gate_directory
+
+Make sure you have Java installed and have defined $JAVA_HOME in your environment
+
+Make sure ANT is installed
+
+Run ant job in the Behemoth directory
+
+Copy the behemoth job file to Hadoop (optional) 
