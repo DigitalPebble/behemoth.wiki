@@ -1,2 +1,6 @@
-8th June 2010 : Berlin Buzzwords http://berlinbuzzwords.de/calendar/2010-06-08
-10th March 2010 : Bristol Hadoop Group http://www.slideshare.net/steve_l/digital-pebble-behemoth 
+8th June 2010 : *Berlin Buzzwords *
+video : [[http://blip.tv/file/3809855]]
+slides : [[http://berlinbuzzwords.wikidot.com/local--files/links-to-slides/nioche_bbuzz2010.odp]]
+
+10th March 2010 : *Bristol Hadoop Group* 
+slides : [[http://www.slideshare.net/steve_l/digital-pebble-behemoth ]]
