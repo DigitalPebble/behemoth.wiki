@@ -1,3 +1,7 @@
+
+*THIS WILL BE UPDATED SOON AND IS NO LONGER RELEVANT SINCE THE MERGE WITH THE DEV BRANCH*
+
+
 Assuming that you have a 0.19.x (or later) Hadoop cluster up and running in distributed mode and a GATE application packaged in a ZIP file, you can follow the steps below to process a corpus.
 
 For Hadoop 0.20.x you may need to specify in hadoop-env.sh :
