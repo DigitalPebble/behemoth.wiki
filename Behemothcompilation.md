@@ -1,9 +1,10 @@
+# How to compile 
+
 # Prerequisites
 
 * Java 6.0
 * Apache ANT
 * Internet connection (required for fetching the dependencies with Ivy)
-
 
 # Compiling
 
