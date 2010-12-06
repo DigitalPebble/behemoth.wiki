@@ -1,3 +1,5 @@
+THIS WILL BE UPDATED SOON AND IS NO LONGER RELEVANT SINCE THE MERGE WITH THE DEV BRANCH
+
 The sandbox contains custom applications based on Behemoth's core resources.
 SOLR-Indexer
 
