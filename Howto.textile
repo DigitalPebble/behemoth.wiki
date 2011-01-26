@@ -1,4 +1,3 @@
-*THIS IS A DRAFT ONLY*
 
 First install and configure Hadoop following "Hadoop's documentation":http://hadoop.apache.org/common/docs/r0.20.2/quickstart.html 
 
@@ -20,18 +19,22 @@ The fist step is to convert a set of documents to a Behemoth corpus :
 
 bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusGenerator /localPath/corpus /data/behemothcorpus
 
+The zipped GATE application must then be pushed onto the distributed filesystem with 
+
 bc. ./hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
 
-Edit the behemoth-site.xml file and store it in your Hadoop/conf directory
-bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.gate.GATEDriver /data/behemothcorpus /data/behemothcorpus-2 /apps/ANNIE.zip
+Edit the behemoth-site.xml file and store it in your Hadoop/conf directory, then call 
 
-*Push the UIMA app to HDFS*
-*Run Behemoth with a UIMA app on the corpus*
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.gate.GATEDriver /data/behemothcorpus /data/behemothcorpus-2 /apps/ANNIE.zip
+
+*Run Behemoth with a UIMA app on a corpus*
+
+The procedure is very similar for UIMA, first generate a job file for the UIMA module, then copy the pear file to HDFS
 
 bc. ./hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer.pear /apps/WhitespaceTokenizer.pear
 
-bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.uima.UIMADriver /data/behe-1 /data/behe-2 /apps/WhitespaceTokenizer.pear
+bc. ./hadoop jar ../behemoth-uima.job com.digitalpebble.behemoth.uima.UIMADriver /data/behemothcorpus /data/behemothcorpus-2 /apps/WhitespaceTokenizer.pear
 
-*Check the output with*
+Again, the content of the corpus can be checked with : 
 
-bc. ./hadoop fs -libjars behemoth-0.1.job -text /behe-2/part-00000 | more 
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusReader  /data/behemothcorpus-2
