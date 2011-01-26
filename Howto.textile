@@ -8,28 +8,28 @@ bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.s
 
 Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.
 
-Convert a set of documents to a Behemoth corpus
+*Convert a set of documents to a Behemoth corpus*
 
 bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.util.CorpusGenerator /localPath/corpus /data/behe-1 -mime text/plain
 
-Push the GATE app to HDFS
+*Push the GATE app to HDFS*
 
 bc. ./hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
 
-Push the UIMA app to HDFS
+*Push the UIMA app to HDFS*
 
 bc. ./hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer.pear /apps/WhitespaceTokenizer.pear
 
 Edit the behemoth-site.xml file and store it in your Hadoop/conf directory
 
-Run Behemoth with a GATE app on the corpus
+*Run Behemoth with a GATE app on the corpus*
 
 bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.gate.GATEDriver /data/behe-1 /data/behe-2 /apps/ANNIE.zip
 
-Run Behemoth with a UIMA app on the corpus
+*Run Behemoth with a UIMA app on the corpus*
 
 bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.uima.UIMADriver /data/behe-1 /data/behe-2 /apps/WhitespaceTokenizer.pear
 
-Check the output with
+*Check the output with*
 
 bc. ./hadoop fs -libjars behemoth-0.1.job -text /behe-2/part-00000 | more 
