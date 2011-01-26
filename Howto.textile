@@ -1,3 +1,5 @@
+*THIS IS A DRAFT ONLY*
+
 First install and configure Hadoop following "Hadoop's documentation":http://hadoop.apache.org/common/docs/r0.20.2/quickstart.html 
 
 You will also need to download and compile Behemoth following these "instructions":https://github.com/jnioche/behemoth/wiki/behemothcompilation.
@@ -8,25 +10,25 @@ bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.s
 
 Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.
 
-*Convert a set of documents to a Behemoth corpus*
+***
 
-bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.util.CorpusGenerator /localPath/corpus /data/behe-1 -mime text/plain
+*Run Behemoth with a GATE app on a corpus*
 
-*Push the GATE app to HDFS*
+First you need to call 'ant job' from the directory behemoth/modules/gate which will generate a file behemoth-gate.job in the build directory. We'll assume that this job file has been copied to the Hadoop directory for the sake of simplicity.
+
+The fist step is to convert a set of documents to a Behemoth corpus : 
+
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusGenerator /localPath/corpus /data/behemothcorpus
 
 bc. ./hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
 
+Edit the behemoth-site.xml file and store it in your Hadoop/conf directory
+bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.gate.GATEDriver /data/behemothcorpus /data/behemothcorpus-2 /apps/ANNIE.zip
+
 *Push the UIMA app to HDFS*
+*Run Behemoth with a UIMA app on the corpus*
 
 bc. ./hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer.pear /apps/WhitespaceTokenizer.pear
-
-Edit the behemoth-site.xml file and store it in your Hadoop/conf directory
-
-*Run Behemoth with a GATE app on the corpus*
-
-bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.gate.GATEDriver /data/behe-1 /data/behe-2 /apps/ANNIE.zip
-
-*Run Behemoth with a UIMA app on the corpus*
 
 bc. ./hadoop jar behemoth-0.1.job com.digitalpebble.behemoth.uima.UIMADriver /data/behe-1 /data/behe-2 /apps/WhitespaceTokenizer.pear
 
