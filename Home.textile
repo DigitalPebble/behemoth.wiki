@@ -1,5 +1,5 @@
 "How to compile Behemoth":http://wiki.github.com/jnioche/behemoth/behemothcompilation
 
-"How to use Behemoth":http://wiki.github.com/jnioche/behemoth/tutorial
+"Tutorial":http://wiki.github.com/jnioche/behemoth/tutorial
 
 "Papers and talks":http://wiki.github.com/jnioche/behemoth/papers-and-talks
