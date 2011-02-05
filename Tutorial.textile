@@ -1,3 +1,5 @@
+h1. Prerequisites 
+
 First install and configure Hadoop following "Hadoop's documentation":http://hadoop.apache.org/common/docs/r0.20.2/quickstart.html 
 
 You will also need to download and compile Behemoth following these "instructions":https://github.com/jnioche/behemoth/wiki/behemothcompilation.
@@ -8,9 +10,7 @@ bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.s
 
 Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.
 
-***
-
-*Run Behemoth with a GATE app on a corpus*
+h1. Processing with GATE 
 
 First you need to call 'ant job' from the directory behemoth/modules/gate which will generate a file behemoth-gate.job in the build directory. We'll assume that this job file has been copied to the Hadoop directory for the sake of simplicity.
 
@@ -26,7 +26,7 @@ Edit the behemoth-site.xml file and store it in your Hadoop/conf directory, then
 
 bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.gate.GATEDriver /data/behemothcorpus /data/behemothcorpus-2 /apps/ANNIE.zip
 
-*Run Behemoth with a UIMA app on a corpus*
+h1. Processing with UIMA
 
 The procedure is very similar for UIMA, first generate a job file for the UIMA module, then copy the pear file to HDFS
 
