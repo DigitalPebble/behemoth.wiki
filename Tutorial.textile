@@ -12,13 +12,46 @@ bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.s
 
 Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.
 
-h2. Processing with GATE 
+We will need to generate job files for the Tika, GATE and UIMA modules. This is done by calling 'ant job' from the module directories (e.g behemoth/modules/gate) which will generate a file behemoth-*.job in the corresponding build directory. We'll assume that these job files have been copied to the Hadoop directory for the sake of simplicity.
 
-First you need to call 'ant job' from the directory behemoth/modules/gate which will generate a file behemoth-gate.job in the build directory. We'll assume that this job file has been copied to the Hadoop directory for the sake of simplicity.
-
+h2. Generating the corpus
+ 
 The fist step is to convert a set of documents to a Behemoth corpus : 
 
 bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusGenerator /localPath/corpus /data/behemothcorpus
+
+Note : This can be done using any of the job files generated above as it is implemented in the core module which the modules gate, tika or uima all depend on. This means that you could call it using behemoth-core.jar e.g.
+
+bc. ./hadoop jar /behemoth/modules/core/build/behemoth-core.jar com.digitalpebble.behemoth.util.CorpusGenerator /localPath/corpus /data/behemothcorpus
+
+In the rest of the document we will use the job files instead as they contain the dependencies that the modules require. The reason why it worked with the behemoth-core.jar is that it does not have any dependencies (apart from the Hadoop libs).
+
+This CorpusGenerator class generates a SequenceFile of BehemothDocuments which will be the input of the subsequent processes. We can then have a look at the content of the SequenceFile using 
+
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusReader  /data/behemothcorpus
+
+This command displays all the BehemothDocument from the behemothcorpus sequence file
+
+pre. url: file:/localPath/corpus/somedocument.rtf
+contentType: 
+metadata: null
+Annotations:
+
+You can also use the parameter -showBinaryContent
+
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusReader /corpus/ -showBinaryContent /data/behemothcorpus
+
+to display the first 200 characters of the byte content, which is not very useful for binary formats such as pdf or doc. 
+
+At this stage the text of the documents have not yet been extracted from the original format, the content type has not been identified and we don't have any annotations for the documents.
+
+h2. Text Extraction and Mime-type identification with the Tika Module
+
+The Tika module in Behemoth uses the Apache Tika library to extract the text from the documents in a Behemoth sequence file and identify their mime-type.
+
+TODO : commands for Tika
+
+h2. Processing with GATE 
 
 The zipped GATE application must then be pushed onto the distributed filesystem with 
 
