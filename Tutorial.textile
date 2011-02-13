@@ -49,7 +49,7 @@ h2. Text Extraction and Mime-type identification with the Tika Module
 
 The Tika module in Behemoth uses the Apache Tika library to extract the text from the documents in a Behemoth sequence file and identify their mime-type.
 
-TODO : commands for Tika
+bc. ./hadoop jar ../behemoth-tika.job com.digitalpebble.behemoth.tika.TikaDriver -i /data/behemothcorpus -o /data/behemothcorpus-tika
 
 h2. Processing with GATE 
 
