@@ -39,7 +39,7 @@ Annotations:
 
 You can also use the parameter -showBinaryContent
 
-bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusReader /corpus/ -showBinaryContent /data/behemothcorpus
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusReader /data/behemothcorpus/ -showBinaryContent 
 
 to display the first 200 characters of the byte content, which is not very useful for binary formats such as pdf or doc. 
 
