@@ -4,6 +4,15 @@ h2. Prerequisites
 
 First install and configure Hadoop following "Hadoop's documentation":http://hadoop.apache.org/common/docs/r0.20.2/quickstart.html 
 
+Add the following property to _hdfs-site.xml_
+
+pre. <property>
+    <name>hadoop.job.history.user.location</name>
+    <value>none</value>
+  </property>  
+
+to prevent _logs directories to be generated within the output of the Behemoth jobs.
+
 You will also need to download and compile Behemoth following these "instructions":https://github.com/jnioche/behemoth/wiki/behemothcompilation.
 
 For Hadoop 0.20.x you may need to specify in hadoop-env.sh :
