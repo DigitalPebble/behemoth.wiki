@@ -17,7 +17,8 @@ You will also need to download and compile Behemoth following these "instruction
 
 For Hadoop 0.20.x you may need to specify in hadoop-env.sh :
 
-bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl"
+bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=
+com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl"
 
 Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.
 
@@ -27,11 +28,13 @@ h2. Generating the corpus
  
 The fist step is to convert a set of documents to a Behemoth corpus : 
 
-bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusGenerator /localPath/corpus /data/behemothcorpus
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusGenerator 
+ /localPath/corpus /data/behemothcorpus
 
 Note : This can be done using any of the job files generated above as it is implemented in the core module which the modules gate, tika or uima all depend on. This means that you could call it using behemoth-core.jar e.g.
 
-bc. ./hadoop jar /behemoth/modules/core/build/behemoth-core.jar com.digitalpebble.behemoth.util.CorpusGenerator /localPath/corpus /data/behemothcorpus
+bc. ./hadoop jar /behemoth/modules/core/build/behemoth-core.jar com.digitalpebble.behemoth.util.CorpusGenerator 
+ /localPath/corpus /data/behemothcorpus
 
 In the rest of the document we will use the job files instead as they contain the dependencies that the modules require. The reason why it worked with the behemoth-core.jar is that it does not have any dependencies (apart from the Hadoop libs).
 
@@ -48,7 +51,8 @@ Annotations:
 
 You can also use the parameter -showBinaryContent
 
-bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusReader /data/behemothcorpus/ -showBinaryContent 
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusReader 
+/data/behemothcorpus/ -showBinaryContent 
 
 to display the first 200 characters of the byte content, which is not very useful for binary formats such as pdf or doc. 
 
@@ -58,7 +62,8 @@ h2. Text Extraction and Mime-type identification with the Tika Module
 
 The Tika module in Behemoth uses the Apache Tika library to extract the text from the documents in a Behemoth sequence file and identify their mime-type.
 
-bc. ./hadoop jar ../behemoth-tika.job com.digitalpebble.behemoth.tika.TikaDriver -i /data/behemothcorpus -o /data/behemothcorpus-tika
+bc. ./hadoop jar ../behemoth-tika.job com.digitalpebble.behemoth.tika.TikaDriver 
+-i /data/behemothcorpus -o /data/behemothcorpus-tika
 
 h2. Processing with GATE 
 
@@ -66,9 +71,43 @@ The zipped GATE application must then be pushed onto the distributed filesystem 
 
 bc. ./hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
 
-Edit the behemoth-site.xml file and store it in your Hadoop/conf directory, then call 
+If you haven't done so already, create a file behemoth-site.xml file in your Hadoop/conf directory and add the following properties
 
-bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.gate.GATEDriver /data/behemothcorpus /data/behemothcorpus-2 /apps/ANNIE.zip
+pre. <property>
+  <name>gate.annotationset.input</name>
+  <value></value>
+  <description>Map the information at the behemoth format onto the select annotationset 
+  </description>
+</property>
+<property>
+  <name>gate.annotationset.output</name>
+  <value></value>
+  <description>AnnotationSet to consider when serializing to the behemoth format
+  </description>
+</property>
+<property>
+  <name>gate.annotations.filter</name>
+  <value>Token</value>
+  <description>Annotations types to consider when serializing to the behemoth format, separated by commas 
+  </description>
+</property>
+<property>
+  <name>gate.features.filter</name>
+  <value>Token.string</value>
+  <description>if specified, only the feature listed for a type will be kept
+  </description>
+</property>
+<property>
+  <name>gate.emptyannotationset</name>
+  <value>false</value>
+  <description>if specified all the annotations in the Behemoth document will be deleted before
+ processing with GATE </description>
+</property>
+
+you can then call 
+
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.gate.GATEDriver 
+ /data/behemothcorpus /data/behemothcorpus-2 /apps/ANNIE.zip
 
 h2. Processing with UIMA
 
@@ -76,7 +115,8 @@ The procedure is very similar for UIMA, first generate a job file for the UIMA m
 
 bc. ./hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer.pear /apps/WhitespaceTokenizer.pear
 
-bc. ./hadoop jar ../behemoth-uima.job com.digitalpebble.behemoth.uima.UIMADriver /data/behemothcorpus /data/behemothcorpus-2 /apps/WhitespaceTokenizer.pear
+bc. ./hadoop jar ../behemoth-uima.job com.digitalpebble.behemoth.uima.UIMADriver
+ /data/behemothcorpus /data/behemothcorpus-2 /apps/WhitespaceTokenizer.pear
 
 Again, the content of the corpus can be checked with : 
 
