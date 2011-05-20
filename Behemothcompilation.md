@@ -8,11 +8,11 @@
 
 # Compiling
 
-Running '**ant publish-all**' from the root directory of Behemoth will compile each module and a generate a jar file in the build directory of each module. The modules can have dependencies between each other (at least to gate-core) as well as external ones. IVY publishes the jars for each module locally under repository/shared/ to help resolving the dependencies between the behemoth-modules.
+Running '**ant publish-modules**' from the root directory of Behemoth will compile each module and a generate a jar file in the build directory of each module. The modules can have dependencies between each other (at least to gate-core) as well as external ones. IVY publishes the jars for each module locally under repository/shared/ to help resolving the dependencies between the behemoth-modules.
 
 # Testing
 
-Running '**ant test-all**' from the root directory of Behemoth calls the JUnit tests for each module. The outputs of the tests can be found in the directory build/test in the modules.
+Running '**ant test-modules**' from the root directory of Behemoth calls the JUnit tests for each module. The outputs of the tests can be found in the directory build/test in the modules.
 
 # Generating a job file
 
