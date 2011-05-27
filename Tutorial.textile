@@ -26,10 +26,15 @@ We will need to generate job files for the Tika, GATE and UIMA modules. This is 
 
 h2. Generating the corpus
  
-The fist step is to convert a set of documents to a Behemoth corpus : 
+The first step is to convert a set of documents to a Behemoth corpus : 
 
 bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusGenerator 
  /localPath/corpus /data/behemothcorpus
+
+Use the --recurse option if you want CorpusGenerator to process the input path recursively e.g.
+
+bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusGenerator 
+ /localPath/corpus /data/behemothcorpus --recurse
 
 Note : This can be done using any of the job files generated above as it is implemented in the core module which the modules gate, tika or uima all depend on. This means that you could call it using behemoth-core.jar e.g.
 
