@@ -4,3 +4,6 @@ slides : [[http://berlinbuzzwords.wikidot.com/local--files/links-to-slides/nioch
 
 10th March 2010 : *Bristol Hadoop Group* 
 slides : [[http://www.slideshare.net/steve_l/digital-pebble-behemoth ]]
+
+27 May 2011: Processing the Enron dataset with Hadoop and Tika
+blog: [[http://digitalpebble.blogspot.com/2011/05/processing-enron-dataset-using-behemoth.html]]
