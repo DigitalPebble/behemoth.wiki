@@ -13,3 +13,5 @@ Converts a Behemoth corpus into a XML corpus for GATE. This is used mostly for d
     <path_gate_file>      The path to the zip file on HDFS containing the GATE application.
 
 This processes a Behemoth corpus using a zipped GATE application.
+
+[[Behemoth Modules]] | [[Home]]
