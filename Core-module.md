@@ -14,3 +14,5 @@ CorpusGenerator is used to ingest a corpus of documents on the local filesystem 
     --showBinaryContent   Print the first 200 characters of binary content. 
 
 CorpusRead is used to print out the contents of documents stored in a SequenceFile on HDFS.
+
+[[Behemoth Modules]] | [[Home]]
