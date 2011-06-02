@@ -7,6 +7,6 @@ Tika commands are found in `behemoth-tika.job`.
     -t, --tikaProcesssor  The fully qualified name of a TikaProcessor class that handles the extraction
     -m, --mimeType        The mime type to use
 
-Parses the Behemoth corpus using [[Tika]](http://tika.apache.org).
+Parses the Behemoth corpus using [Tika](http://tika.apache.org).
 
 [[Behemoth Modules]] | [[Home]]
