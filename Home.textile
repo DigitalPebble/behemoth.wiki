@@ -2,7 +2,7 @@
 
 "Tutorial":http://wiki.github.com/jnioche/behemoth/tutorial
 
-"Overview of Behemoth Modules":https://github.com/jnioche/behemoth/wiki/Behemoth-Modules
+"Modules":https://github.com/jnioche/behemoth/wiki/Behemoth-Modules
 
 "Papers and talks":http://wiki.github.com/jnioche/behemoth/papers-and-talks
 
