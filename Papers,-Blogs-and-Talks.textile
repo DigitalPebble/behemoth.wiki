@@ -1,0 +1,12 @@
+3rd March 2012 : *LucidImagination - Scaling Solr Indexing with SolrCloud, Hadoop and Behemoth*
+blog: [[http://www.lucidimagination.com/blog/2012/03/05/scaling-solr-indexing-with-solrcloud-hadoop-and-behemoth/]]
+
+27 May 2011: *Processing the Enron dataset with Hadoop and Tika*
+blog: [[http://digitalpebble.blogspot.com/2011/05/processing-enron-dataset-using-behemoth.html]]
+
+8th June 2010 : *Berlin Buzzwords*
+video : [[http://blip.tv/file/3809855]]
+slides : [[http://berlinbuzzwords.wikidot.com/local--files/links-to-slides/nioche_bbuzz2010.odp]]
+
+10th March 2010 : *Bristol Hadoop Group* 
+slides : [[http://www.slideshare.net/steve_l/digital-pebble-behemoth ]]
