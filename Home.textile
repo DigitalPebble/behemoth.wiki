@@ -1,8 +1,8 @@
-"How to compile Behemoth":http://wiki.github.com/jnioche/behemoth/behemothcompilation
+"How to compile Behemoth":http://wiki.github.com/DigitalPebble/behemoth/behemothcompilation
 
-"Tutorial":http://wiki.github.com/jnioche/behemoth/tutorial
+"Tutorial":http://wiki.github.com/DigitalPebble/behemoth/tutorial
 
-"Modules":https://github.com/jnioche/behemoth/wiki/Behemoth-Modules
+"Modules":https://github.com/DigitalPebble/behemoth/wiki/Behemoth-Modules
 
-"Papers and talks":http://wiki.github.com/jnioche/behemoth/papers-and-talks
+"Papers and talks":http://wiki.github.com/DigitalPebble/behemoth/papers-and-talks
 
