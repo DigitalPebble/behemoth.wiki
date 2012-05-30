@@ -18,5 +18,5 @@ Running '**mvn test**' from the root directory of Behemoth calls the JUnit tests
 
 A job file is necessary in order to run Behemoth on a Hadoop cluster. Job files are generated on a module basis : a user can generate several job files and use them separately (e.g. one for Tika and one for GATE) or build a new module with some custom code and declare a dependency to both the modules tika and gate and generate a job file for that new module.
 
-Running '**mvn package**' from the root directory of Behemoth will generate a *-job.jar file in the target directory for each module. These job files can then be used with Hadoop as shown in the [tutorial](https://github.com/jnioche/behemoth/wiki/tutorial).
+Running '**mvn package**' from the root directory of Behemoth will generate a *-job.jar file in the target directory for each module. These job files can then be used with Hadoop as shown in the [tutorial](https://github.com/DigitalPebble/behemoth/wiki/tutorial).
 
