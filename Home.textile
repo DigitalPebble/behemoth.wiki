@@ -4,5 +4,5 @@
 
 "Modules":https://github.com/DigitalPebble/behemoth/wiki/Behemoth-Modules
 
-"Papers and talks":http://wiki.github.com/DigitalPebble/behemoth/papers-and-talks
+"Papers and talks":https://github.com/DigitalPebble/behemoth/wiki/Papers,-Blogs-and-Talks
 
