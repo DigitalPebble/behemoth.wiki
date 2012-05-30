@@ -13,7 +13,7 @@ pre. <property>
 
 to prevent _logs directories to be generated within the output of the Behemoth jobs.
 
-You will also need to download and compile Behemoth following these "instructions":https://github.com/jnioche/behemoth/wiki/behemothcompilation.
+You will also need to download and compile Behemoth following these "instructions":behemothcompilation.
 
 For Hadoop 0.20.x you may need to specify in hadoop-env.sh :
 
