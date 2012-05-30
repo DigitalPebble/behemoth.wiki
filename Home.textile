@@ -1,8 +1,8 @@
-"How to compile Behemoth":behemothcompilation
+"How to compile Behemoth":http://wiki.github.com/DigitalPebble/behemoth/behemothcompilation
 
-"Tutorial":tutorial
+"Tutorial":http://wiki.github.com/DigitalPebble/behemoth/tutorial
 
-"Modules":Behemoth-Modules
+"Modules":https://github.com/DigitalPebble/behemoth/wiki/Behemoth-Modules
 
-"Papers and talks":Papers,-Blogs-and-Talks
+"Papers and talks":http://wiki.github.com/DigitalPebble/behemoth/papers-and-talks
 
