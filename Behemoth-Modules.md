@@ -6,4 +6,7 @@
 * [[Tika Module]] - Parse Behemoth documents using [Tika](http://tika.apache.org/)
 * [[UIMA Module]] - Process documents using [UIMA](http://uima.apache.org/)
 
+## External modules
+* [CommonCrawl Module](https://github.com/DigitalPebble/behemoth-commoncrawl) - Imports documents from the [CommonCrawl](http://commoncrawl.org/) dataset on Amazon S3 and converts them to the BehemothDocument format for further processing 
+
 [[Home]]
