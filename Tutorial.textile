@@ -23,23 +23,26 @@ com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl"
 Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.
 
 We will need to generate job files for the Tika, GATE and UIMA modules. This is done by calling 'ant job' from the module directories (e.g behemoth/modules/gate) which will generate a file behemoth-*.job in the corresponding build directory. We'll assume that these job files have been copied to the Hadoop directory for the sake of simplicity.
+So, assuming your are at the hadoop root directory and all behemoth-*.job.jars are in this one as well.
+The respective jars for "core", "gate"... are normally located at /behemoth/***/target, substituting the module for ***, as in "/behemoth/tika/target". 
 
 h2. Generating the corpus
  
 The first step is to convert a set of documents to a Behemoth corpus : 
 
-bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusGenerator 
- /localPath/corpus /data/behemothcorpus
+bc. ./bin/hadoop jar ./behemoth-gate*-job com.digitalpebble.behemoth.gate.GATECorpusGenerator 
+ -i "path to corpus"  -o "path for output file"
 
 Use the --recurse option if you want CorpusGenerator to process the input path recursively e.g.
 
-bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusGenerator 
- /localPath/corpus /data/behemothcorpus --recurse
+bc. ./bin/hadoop jar ./behemoth-gate*-job com.digitalpebble.behemoth.gate.GATECorpusGenerator 
+ -i "path to corpus"  -o "path for output file" --recurse
 
 Note : This can be done using any of the job files generated above as it is implemented in the core module which the modules gate, tika or uima all depend on. This means that you could call it using behemoth-core.jar e.g.
 
-bc. ./hadoop jar /behemoth/modules/core/build/behemoth-core.jar com.digitalpebble.behemoth.util.CorpusGenerator 
- /localPath/corpus /data/behemothcorpus
+bc. ./bin/hadoop jar ./behemoth-core*job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
+-i "path to corpus"  -o "path for output file"
+
 
 In the rest of the document we will use the job files instead as they contain the dependencies that the modules require. The reason why it worked with the behemoth-core.jar is that it does not have any dependencies (apart from the Hadoop libs).
 
