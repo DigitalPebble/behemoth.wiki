@@ -30,19 +30,17 @@ h2. Generating the corpus
  
 The first step is to convert a set of documents to a Behemoth corpus : 
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator -i "path to corpus"  -o "path for output file"
-(./bin/hadoop jar ./behemoth-gate*-job.jar com.digitalpebble.behemoth.gate.GATECorpusGenerator 
- -i "path to corpus"  -o "path for output file")
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator -i "path to corpus" -o "path for output file"
+(./bin/hadoop jar ./behemoth-gate*-job.jar com.digitalpebble.behemoth.gate.GATECorpusGenerator -i "path to corpus" -o "path for output file")
 
 Use the --recurse option if you want CorpusGenerator to process the input path recursively e.g.
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator
- -i "path to corpus"  -o "path for output file" --recurse
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator -i "path to corpus" -o "path for output file" --recurse
 
 Note : This can be done using any of the job files generated above as it is implemented in the core module which the modules gate, tika or uima all depend on. This means that you could call it using behemoth-core.jar e.g.
 
 bc. ./bin/hadoop jar ./behemoth-core*job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
--i "path to corpus"  -o "path for output file"
+-i "path to corpus" -o "path for output file"
 
 
 In the rest of the document we will use the job files instead as they contain the dependencies that the modules require. The reason why it worked with the behemoth-core.jar is that it does not have any dependencies (apart from the Hadoop libs).
@@ -70,13 +68,13 @@ h2. Text Extraction and Mime-type identification with the Tika Module
 
 The Tika module in Behemoth uses the Apache Tika library to extract the text from the documents in a Behemoth sequence file and identify their mime-type.
 
-bc. ./bin/hadoop jar ./behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.TikaDriver -i  "path to previous output from the CorpusGenerator" -o "path to output file"
+bc. ./bin/hadoop jar ./behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.TikaDriver -i "path to previous output from the CorpusGenerator" -o "path to output file"
 
 h2. Processing with GATE 
 
 The zipped GATE application must then be pushed onto the distributed filesystem with 
 
-bc. ./hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
+bc. ./bin/hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
 
 If you haven't done so already, create a file behemoth-site.xml file in your Hadoop/conf directory and add the following properties
 
@@ -113,14 +111,14 @@ pre. <property>
 
 you can then call 
 
-bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.gate.GATEDriver 
+bc. ./bin/hadoop jar ./behemoth-gate*job.jar com.digitalpebble.behemoth.gate.GATEDriver 
  /data/behemothcorpus /data/behemothcorpus-2 /apps/ANNIE.zip
 
 h2. Processing with UIMA
 
 The procedure is very similar for UIMA, first generate a job file for the UIMA module, then copy the pear file to HDFS
 
-bc. ./hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer.pear /apps/WhitespaceTokenizer.pear
+bc. ./bin/hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer.pear /apps/WhitespaceTokenizer.pear
 
 This time the parameters to specify are 
 
