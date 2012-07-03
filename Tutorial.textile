@@ -30,12 +30,15 @@ h2. Generating the corpus
  
 The first step is to convert a set of documents to a Behemoth corpus : 
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator -i "path to corpus" -o "path for output file"
-(./bin/hadoop jar ./behemoth-gate*-job.jar com.digitalpebble.behemoth.gate.GATECorpusGenerator -i "path to corpus" -o "path for output file")
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
+-i "path to corpus" -o "path for output file"
+(./bin/hadoop jar ./behemoth-gate*-job.jar com.digitalpebble.behemoth.gate.GATECorpusGenerator 
+-i "path to corpus" -o "path for output file")
 
 Use the --recurse option if you want CorpusGenerator to process the input path recursively e.g.
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator -i "path to corpus" -o "path for output file" --recurse
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
+-i "path to corpus" -o "path for output file" --recurse
 
 Note : This can be done using any of the job files generated above as it is implemented in the core module which the modules gate, tika or uima all depend on. This means that you could call it using behemoth-core.jar e.g.
 
@@ -47,7 +50,8 @@ In the rest of the document we will use the job files instead as they contain th
 
 This CorpusGenerator class generates a SequenceFile of BehemothDocuments which will be the input of the subsequent processes. We can then have a look at the content of the SequenceFile using 
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader -i "path to previous output file"
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
+-i "path to previous output file"
 
 This command displays all the BehemothDocument from the behemothcorpus sequence file
 
@@ -58,7 +62,8 @@ Annotations:
 
 You can also use the parameter -showBinaryContent
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader -i "path to previous output file" -c
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
+-i "path to previous output file" -c
 
 to display the first 200 characters of the byte content, which is not very useful for binary formats such as pdf or doc. 
 
@@ -68,7 +73,8 @@ h2. Text Extraction and Mime-type identification with the Tika Module
 
 The Tika module in Behemoth uses the Apache Tika library to extract the text from the documents in a Behemoth sequence file and identify their mime-type.
 
-bc. ./bin/hadoop jar ./behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.TikaDriver -i "path to previous output from the CorpusGenerator" -o "path to output file"
+bc. ./bin/hadoop jar ./behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.TikaDriver 
+-i "path to previous output from the CorpusGenerator" -o "path to output file"
 
 h2. Processing with GATE 
 
