@@ -48,8 +48,7 @@ In the rest of the document we will use the job files instead as they contain th
 
 This CorpusGenerator class generates a SequenceFile of BehemothDocuments which will be the input of the subsequent processes. We can then have a look at the content of the SequenceFile using 
 
-bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusReader  /data/behemothcorpus
-
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader -i "path to previous output file"
 This command displays all the BehemothDocument from the behemothcorpus sequence file
 
 pre. url: file:/localPath/corpus/somedocument.rtf
@@ -59,8 +58,7 @@ Annotations:
 
 You can also use the parameter -showBinaryContent
 
-bc. ./hadoop jar ../behemoth-gate.job com.digitalpebble.behemoth.util.CorpusReader 
-/data/behemothcorpus/ -showBinaryContent 
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader -i "path to previous output file" -c
 
 to display the first 200 characters of the byte content, which is not very useful for binary formats such as pdf or doc. 
 
