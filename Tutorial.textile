@@ -24,18 +24,19 @@ Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mo
 
 We will need to generate job files for the Tika, GATE and UIMA modules. This is done by calling 'ant job' from the module directories (e.g behemoth/modules/gate) which will generate a file behemoth-.job in the corresponding build directory. We'll assume that these job files have been copied to the Hadoop directory for the sake of simplicity.
 So, assuming your are at the hadoop root directory and all behemoth-.job.jars are in this one as well.
-The respective jars for "core", "gate"... are normally located at /behemoth/*/target, substituting the module for *, as in "/behemoth/tika/target". 
+The respective jars for "core", "gate"... are normally located at /behemoth/*/target, substituting the module for *, as in "/behemoth/tika/target", that were generated following these "instructions":behemothcompilation.
 
 h2. Generating the corpus
  
 The first step is to convert a set of documents to a Behemoth corpus : 
 
-bc. ./bin/hadoop jar ./behemoth-gate*-job com.digitalpebble.behemoth.gate.GATECorpusGenerator 
- -i "path to corpus"  -o "path for output file"
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator -i "path to corpus"  -o "path for output file"
+(./bin/hadoop jar ./behemoth-gate*-job.jar com.digitalpebble.behemoth.gate.GATECorpusGenerator 
+ -i "path to corpus"  -o "path for output file")
 
 Use the --recurse option if you want CorpusGenerator to process the input path recursively e.g.
 
-bc. ./bin/hadoop jar ./behemoth-gate*-job com.digitalpebble.behemoth.gate.GATECorpusGenerator 
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator
  -i "path to corpus"  -o "path for output file" --recurse
 
 Note : This can be done using any of the job files generated above as it is implemented in the core module which the modules gate, tika or uima all depend on. This means that you could call it using behemoth-core.jar e.g.
