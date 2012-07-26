@@ -4,35 +4,32 @@ Command line: python collectPoints.py  "name of output from seqdumper".txt
 
 
 
-<Code>
+<pre><code> collectPoints.py
 
- import re
-
- import sys
-
+import re
+import sys
+# takes as imput Key Value pair file after having run clusterdumper and seqdumper in mahout
+#e.g. Key: 6343: Value: 1.0: file:///home/carmen/contracts/001512e28....
+#creates file in current dir that shows cluster to file mapping
+#may need to change pattern if file name does not only consist of numbers or letters
 for arg in sys.argv: 1
 
 clusterFile = open(arg, "r")
-
 pointsFile = open("clusterPoints.txt", "w");
-
 pattern = 'Key:\s+(?P<cluster>\d+):\s+Value:\s+\d\.\d:\s+.+?(?P<file>[\d|\w]+?\.\w+)\s+\='
 
 for line in clusterFile:
   
   for match in re.finditer(pattern, line):
     clusterID = match.group('cluster')
-
     fileName = match.group('file')
-
     pointsFile.write(clusterID + ": "+fileName+"\n")
 
     
 pointsFile.close()
-
 clusterFile.close()
 
-</Code>
+</code></pre>
 
 2) Python script to sort actual files into a new folder "clusters" containing subfolders named after clusterIDs.
 Files are copied into these from their original source.
@@ -40,38 +37,31 @@ Files are copied into these from their original source.
 Command line: python sortClusters.py  "name of output from seqdumper".txt
 
 
-<Code>
+<pre><code>sortClusters.py
 
 import re
-
 import sys
-
 import os
-
 import shutil
 
-
+# takes as imput Key Value pair file after having run clusterdumper and seqdumper in mahout
+#e.g. Key: 6343: Value: 1.0: file:///home/carmen/contracts/001512e28....
+#creates new dir "clusters" in current dir and copies all files from src to this dir according to their clusters
 for arg in sys.argv: 1
 
 clusterFile = open(arg, "r")
 
 if not os.path.exists("clusters"):
-
     os.makedirs("clusters")
-
 pattern = 'Key:\s+(?P<cluster>\d+):\s+Value:\s+\d\.\d:\s+(?P<file>.+?\.\w+)\s+\='
-
 for line in clusterFile:
   
   for match in re.finditer(pattern, line):
-
     clusterID = match.group('cluster')
-
     fileName = match.group('file')
     
 
     if not os.path.exists('clusters/'+clusterID):
-
 	os.makedirs('clusters/'+clusterID)
 
     filepath = fileName.rpartition("file://")
@@ -80,9 +70,7 @@ for line in clusterFile:
     shutil.copy(filepath[2],'clusters/'+clusterID)
 	
 	
-clusterFile.close()  
-  
+clusterFile.close()    
 pointsFile.close()
 
-
-</Code>
+ </code></pre>
