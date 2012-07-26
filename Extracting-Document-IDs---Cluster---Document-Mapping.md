@@ -19,6 +19,7 @@ The _--clustering_ flag has to be set for the document/cluster mapping, which th
 
 > ./bin/mahout kmeans -i "path to input vectors folder" -o "path to output cluster folder" -c "path to initial clusters" -dm org.apache.mahout.common.distance.CosineDistanceMeasure -x 10 -ow -k 10 -cd 0.1 **--clustering**
 
+
 Other options in kmeans include the following [options](https://github.com/DigitalPebble/behemoth/wiki/Mahout-commands-for-different-steps)
 
 
