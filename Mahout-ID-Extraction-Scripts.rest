@@ -1,0 +1,88 @@
+1) Python script to map cluster ID and file name and write output to "clusterPoints.txt" in current directory.
+
+Command line: python collectPoints.py  "name of output from seqdumper".txt
+
+
+
+<Code>
+
+ import re
+
+ import sys
+
+for arg in sys.argv: 1
+
+clusterFile = open(arg, "r")
+
+pointsFile = open("clusterPoints.txt", "w");
+
+pattern = 'Key:\s+(?P<cluster>\d+):\s+Value:\s+\d\.\d:\s+.+?(?P<file>[\d|\w]+?\.\w+)\s+\='
+
+for line in clusterFile:
+  
+  for match in re.finditer(pattern, line):
+    clusterID = match.group('cluster')
+
+    fileName = match.group('file')
+
+    pointsFile.write(clusterID + ": "+fileName+"\n")
+
+    
+pointsFile.close()
+
+clusterFile.close()
+
+</Code>
+
+2) Python script to sort actual files into a new folder "clusters" containing subfolders named after clusterIDs.
+Files are copied into these from their original source.
+
+Command line: python sortClusters.py  "name of output from seqdumper".txt
+
+
+<Code>
+
+import re
+
+import sys
+
+import os
+
+import shutil
+
+
+for arg in sys.argv: 1
+
+clusterFile = open(arg, "r")
+
+if not os.path.exists("clusters"):
+
+    os.makedirs("clusters")
+
+pattern = 'Key:\s+(?P<cluster>\d+):\s+Value:\s+\d\.\d:\s+(?P<file>.+?\.\w+)\s+\='
+
+for line in clusterFile:
+  
+  for match in re.finditer(pattern, line):
+
+    clusterID = match.group('cluster')
+
+    fileName = match.group('file')
+    
+
+    if not os.path.exists('clusters/'+clusterID):
+
+	os.makedirs('clusters/'+clusterID)
+
+    filepath = fileName.rpartition("file://")
+    
+	
+    shutil.copy(filepath[2],'clusters/'+clusterID)
+	
+	
+clusterFile.close()  
+  
+pointsFile.close()
+
+
+</Code>
