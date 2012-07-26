@@ -1,4 +1,3 @@
-
 ## Processing in Mahout
 
 In order to be able to extract the document IDs after the clustering, there are several steps that have to be followed in Mahout after building a training corpus with Gate, processing with TIKA etc.
@@ -19,6 +18,7 @@ selected initial points even when the cluster folder is not empty.
 The _--clustering_ flag has to be set for the document/cluster mapping, which then also creates a _ClusteredPoints_ directory.
 
 > ./bin/mahout kmeans -i "path to input vectors folder" -o "path to output cluster folder" -c "path to initial clusters" -dm org.apache.mahout.common.distance.CosineDistanceMeasure -x 10 -ow -k 10 -cd 0.1 **--clustering**
+
 Other options in kmeans include the following [options](https://github.com/DigitalPebble/behemoth/wiki/Mahout-commands-for-different-steps)
 
 
@@ -31,7 +31,7 @@ The output .txt file lists the different clusters and also the files in that clu
 
 Other options in the clusterdump include the following [options](https://github.com/DigitalPebble/behemoth/wiki/Mahout-commands-for-different-steps)
  
-## Seqdumper
+### Seqdumper
 
 In this step, there is a direct mapping between _Key_ (Cluster ID) and file ID, which makes it easier to relate a file to its cluster.
 
