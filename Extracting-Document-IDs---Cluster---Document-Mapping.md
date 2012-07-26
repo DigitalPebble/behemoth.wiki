@@ -20,7 +20,7 @@ The _--clustering_ flag has to be set for the document/cluster mapping, which th
 > ./bin/mahout kmeans -i "path to input vectors folder" -o "path to output cluster folder" -c "path to initial clusters" -dm org.apache.mahout.common.distance.CosineDistanceMeasure -x 10 -ow -k 10 -cd 0.1 **--clustering**
 
 
-Other options in kmeans include the following [options](https://github.com/DigitalPebble/behemoth/wiki/Mahout-commands-for-different-steps)
+Other options in kmeans include the following [options](https://github.com/DigitalPebble/behemoth/wiki/Mahout-Commands-for-Different-Processing-Steps)
 
 
 ### Clusterdump
@@ -30,12 +30,14 @@ The output .txt file lists the different clusters and also the files in that clu
 
 ./bin/mahout clusterdump -i "path to previous cluster folder + "/clusters-*-final" -d "path to dictionary file" +/dictionary.file-0" -dt sequencefile -b 100 -n 20 -dm org.apache.mahout.common.distance.CosineDistanceMeasure --pointsDir "path to cluster folder"+ /clusteredPoints -o cluster-output.txt (txt files are saved locally when using hdfs)
 
-Other options in the clusterdump include the following [options](https://github.com/DigitalPebble/behemoth/wiki/Mahout-commands-for-different-steps)
+Other options in the clusterdump include the following [options](https://github.com/DigitalPebble/behemoth/wiki/Mahout-Commands-for-Different-Processing-Steps)
  
 ### Seqdumper
 
 In this step, there is a direct mapping between _Key_ (Cluster ID) and file ID, which makes it easier to relate a file to its cluster.
 
-./bin/mahout seqdumper -i "path to points directory"+/clusteredPoints/part-m-00000 > cluster-points-test.txt  (txt files are saved locally on hdfs)
+[Scripts to extract document/cluster mapping](https://github.com/DigitalPebble/behemoth/wiki/Mahout-ID-Extraction-Scripts)
+
+>./bin/mahout seqdumper -i "path to points directory"+/clusteredPoints/part-m-00000 > cluster-points-test.txt  (txt files are saved locally on hdfs)
 
 
