@@ -1,8 +1,8 @@
-## Mahout commands for kmeans:
+### Mahout commands for kmeans:
 
 
-> Usage:                                                                          
-> [--input <input> --output <output> --distanceMeasure <distanceMeasure>         
+Usage:                                                                          
+ [--input <input> --output <output> --distanceMeasure <distanceMeasure>         
 --clusters <clusters> --numClusters <k> --convergenceDelta <convergenceDelta>   
 --maxIter <maxIter> --overwrite --clustering --method <method>                  
 --outlierThreshold <outlierThreshold> --help --tempDir <tempDir> --startPhase   
@@ -12,10 +12,10 @@
                             also specified, then a random set of vectors will   
                             be selected and written out to this path first
 
-## Mahout commands for clusterdump:
-> Usage: 
+### Mahout commands for clusterdump:
+ Usage: 
 
-> --input (-i) input                         Path to job input directory.       
+ --input (-i) input                         Path to job input directory.       
   --output (-o) output                       The directory pathname for output. 
   --outputFormat (-of) outputFormat          The optional output format to      
                                              write the results as.  Options:    
