@@ -1,3 +1,5 @@
+<pre><code>
+
 Mahout commands for kmeans:
 
 
@@ -47,3 +49,5 @@ Usage:
   --tempDir tempDir                          Intermediate output directory      
   --startPhase startPhase                    First phase to run                 
   --endPhase endPhase                        Last phase to run
+
+</code></pre>
