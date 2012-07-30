@@ -6,7 +6,7 @@ In order to be able to extract the document IDs after the clustering, there are 
 
 When generating the vectors, you have to add the _--namedVector_ flag as in the following:
 
-> ./bin/hadoop jar ./behemoth-mahout*job.jar com.digitalpebble.behemoth.mahout.SparseVectorsFromBehemoth -i "path to input" -o "path to output" -a org.apache.lucene.analysis.WhitespaceAnalyzer **--namedVector** 
+> ./bin/hadoop jar ./behemoth-mahout*job.jar com.digitalpebble.behemoth.mahout.SparseVectorsFromBehemoth -i "path to input" -o "path to output" -a org.apache.lucene.analysis.WhitespaceAnalyzer --namedVector 
 
 a detailed description of all options can be found [here](https://github.com/DigitalPebble/behemoth/wiki/Mahout-module)
 
