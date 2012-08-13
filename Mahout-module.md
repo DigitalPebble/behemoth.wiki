@@ -47,4 +47,6 @@ Mahout commands are found in `behemoth-mahout.job`.
 
 This converts a set of Behemoth documents to vectors. It is based on [DictionaryVectorizer](http://search-lucene.com/jd/mahout/core/org/apache/mahout/vectorizer/DictionaryVectorizer.html) in [Mahout](http://mahout.apache.org/).
 
+An example of how to use this with the standard Mahout commands can be found [here](Mahout-Processing-Example).
+
 [[Behemoth Modules]] | [[Home]]
