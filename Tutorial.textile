@@ -76,6 +76,19 @@ The Tika module in Behemoth uses the Apache Tika library to extract the text fro
 bc. ./bin/hadoop jar ./behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.TikaDriver 
 -i "path to previous output from the CorpusGenerator" -o "path to output file"
 
+h2. Document Filtering on Mime Type, URL...
+
+This module allows post-Tika- filtering of documents in the corpus based on regular expressions.
+Those documents that match the RE with mime type/URL... will be written to new output destination.
+ 
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusFilter 
+-D document.filter.mimetype.keep=.+html.* -i tikaCorpus -o tikaCorpus-html
+
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusFilter 
+-D document.filter.url.keep=.+333.* -i tikaCorpus -o tikaCorpus-333
+
+
+
 h2. Processing with GATE 
 
 The zipped GATE application must then be pushed onto the distributed filesystem with 
