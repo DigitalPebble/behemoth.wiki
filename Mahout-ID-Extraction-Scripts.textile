@@ -23,7 +23,7 @@ for line in clusterFile:
   for match in re.finditer(pattern, line):
     clusterID = match.group('cluster')
     fileName = match.group('file')
-    pointsFile.write(clusterID + ": "+fileName+"\n")
+    pointsFile.write(clusterID +fileName+"\n")
 
     
 pointsFile.close()
