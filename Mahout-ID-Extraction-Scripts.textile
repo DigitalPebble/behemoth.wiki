@@ -1,6 +1,8 @@
 1) Python script to map cluster ID and file name and write output to "clusterPoints.txt" in current directory.
+"-part" will display the file name only, while "-whole" prints the whole path.
 
-Command line: python collectPoints.py  "name of output from seqdumper".txt
+
+Command line: python collectPoints.py  "name of output from seqdumper".txt -part
 
 collectPoints.py
 
@@ -16,13 +18,10 @@ import sys
 infile = sys.argv[1]
 patternOpt = sys.argv[2]
 
-print patternOpt
-
-
-if (patternOpt == "part"): 
+if (patternOpt == "-part"): 
    pattern = 'Key:\s+(?P<cluster>\d+):\s+Value:\s+\d\.\d:\s+.+?(?P<file>[\d|\w]+?\.\w+)\s+\='
 
-if (patternOpt == "whole"):
+if (patternOpt == "-whole"):
    pattern = 'Key:\s+(?P<cluster>\d+):\s+Value:\s+\d\.\d:\s+(?P<file>.+?\.\w+)\s+\='
 
 
