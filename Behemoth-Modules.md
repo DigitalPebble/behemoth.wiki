@@ -1,10 +1,11 @@
-* [[Core]] - Load documents into Behemoth, inspect Behemoth output
-* [[GATE]] - Process documents using [GATE](http://gate.ac.uk/)
-* [[IO]] - Load documents from [Nutch](http://nutch.apache.org/) or [WARC](http://www.digitalpreservation.gov/formats/fdd/fdd000236.shtml)
-* [[Mahout]] - Generates vectors for clustering with [Mahout](http://mahout.apache.org/)
-* [[SOLR]] - Load Behemoth documents into a [SOLR](http://lucene.apache.org/solr/) server
-* [[Tika]] - Parse Behemoth documents using [Tika](http://tika.apache.org/)
-* [[UIMA]] - Process documents using [UIMA](http://uima.apache.org/)
+* [[Core module]] - Load documents into Behemoth, inspect Behemoth output
+* [[GATE module]] - Process documents using [GATE](http://gate.ac.uk/)
+* [[IO module]] - Load documents from [Nutch](http://nutch.apache.org/) or [WARC](http://www.digitalpreservation.gov/formats/fdd/fdd000236.shtml)
+* [[Language ID]] - Identifies the language of Behemoth documents
+* [[Mahout module]] - Generates vectors for clustering with [Mahout](http://mahout.apache.org/)
+* [[SOLR module]] - Load Behemoth documents into a [SOLR](http://lucene.apache.org/solr/) server
+* [[Tika module]] - Parse Behemoth documents using [Tika](http://tika.apache.org/)
+* [[UIMA module]] - Process documents using [UIMA](http://uima.apache.org/)
 
 ## External modules
 * [CommonCrawl](https://github.com/DigitalPebble/behemoth-commoncrawl) - Imports documents from the [CommonCrawl](http://commoncrawl.org/) dataset on Amazon S3 and converts them to the BehemothDocument format for further processing. Supports the 2012 format as well as the old one. 
