@@ -23,10 +23,14 @@ The _--clustering_ flag has to be set for the document/cluster mapping, which th
 Other options in kmeans include the following [flags](https://github.com/DigitalPebble/behemoth/wiki/Mahout-Commands-for-Different-Processing-Steps)
 
 
-### Clusterdump
+### Clusterdump & Seqdumper
+
+There are different ways to analyse the results:
+
+Clusterdump:
 
 Here the _--pointsDir_ flag has to be set, pointing to the _ClusteredPoints_ directory created in the previous step. 
-The output .txt file lists the different clusters and also the files in that cluster.
+The output .txt file lists the different clusters and also the files in that cluster. Using the -n flag you can specifiy the number of top terms that will be listed for each cluster. 
 
 >./bin/mahout clusterdump -i "path to previous cluster folder + "/clusters-*-final" -d "path to dictionary file" +/dictionary.file-0" -dt sequencefile -b 100 -n 20 -dm org.apache.mahout.common.distance.CosineDistanceMeasure --pointsDir "path to cluster folder"+ /clusteredPoints -o cluster-output.txt 
 
@@ -34,9 +38,10 @@ The output .txt file lists the different clusters and also the files in that clu
 
 Other options in the clusterdump include the following [flags](https://github.com/DigitalPebble/behemoth/wiki/Mahout-Commands-for-Different-Processing-Steps)
  
-### Seqdumper
 
-In this step, there is a direct mapping between _Key_ (Cluster ID) and file ID, which makes it easier to relate a file to its cluster.
+Seqdumper:
+
+Here, there is a direct mapping between _Key_ (Cluster ID) and file ID, which makes it easier to relate a file to its cluster.
 
 [Scripts to extract document/cluster mapping](https://github.com/DigitalPebble/behemoth/wiki/Mahout-ID-Extraction-Scripts)
 
