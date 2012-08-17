@@ -2,9 +2,9 @@
 
 Command line: python collectPoints.py  "name of output from seqdumper".txt
 
+collectPoints.py
 
-
-<pre><code> collectPoints.py
+<pre><code> 
 
 import re
 import sys
