@@ -23,6 +23,11 @@ The _--clustering_ flag has to be set for the document/cluster mapping, which th
 Other options in kmeans include the following [flags](https://github.com/DigitalPebble/behemoth/wiki/Mahout-Commands-for-Different-Processing-Steps)
 
 
+### ClusterDocumentIDdumper
+
+> ./bin/hadoop jar ./behemoth-mahout*job.jar com.digitalpebble.behemoth.mahout.util.ClusterDocIDDumper -i  .../clusteredPoints -o cluster-mapping
+
+
 ### Clusterdump & Seqdumper
 
 There are different ways to analyse the results:
