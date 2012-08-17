@@ -27,7 +27,7 @@ Other options in kmeans include the following [flags](https://github.com/Digital
 
 There are different ways to analyse the results:
 
-Clusterdump:
+**Clusterdump:**
 
 Here the _--pointsDir_ flag has to be set, pointing to the _ClusteredPoints_ directory created in the previous step. 
 The output .txt file lists the different clusters and also the files in that cluster. Using the -n flag you can specifiy the number of top terms that will be listed for each cluster. 
@@ -39,7 +39,7 @@ The output .txt file lists the different clusters and also the files in that clu
 Other options in the clusterdump include the following [flags](https://github.com/DigitalPebble/behemoth/wiki/Mahout-Commands-for-Different-Processing-Steps)
  
 
-Seqdumper:
+**Seqdumper:**
 
 Here, there is a direct mapping between _Key_ (Cluster ID) and file ID, which makes it easier to relate a file to its cluster.
 
