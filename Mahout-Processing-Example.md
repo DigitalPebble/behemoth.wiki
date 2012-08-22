@@ -23,12 +23,7 @@ The _--clustering_ flag has to be set for the document/cluster mapping, which th
 Other options in kmeans include the following [flags](https://github.com/DigitalPebble/behemoth/wiki/Mahout-Commands-for-Different-Processing-Steps)
 
 
-### ClusterDocumentIDdumper
-
-> ./bin/hadoop jar ./behemoth-mahout*job.jar com.digitalpebble.behemoth.mahout.util.ClusterDocIDDumper -i  .../clusteredPoints -o cluster-mapping
-
-
-### Clusterdump & Seqdumper
+### Clusterdump & ClusterDocumentIDdumper
 
 There are different ways to analyse the results:
 
@@ -39,19 +34,15 @@ The output .txt file lists the different clusters and also the files in that clu
 
 >./bin/mahout clusterdump -i "path to previous cluster folder + "/clusters-*-final" -d "path to dictionary file" +/dictionary.file-0" -dt sequencefile -b 100 -n 20 -dm org.apache.mahout.common.distance.CosineDistanceMeasure --pointsDir "path to cluster folder"+ /clusteredPoints -o cluster-output.txt 
 
-(here the .txt files are saved locally when using hdfs)
-
 Other options in the clusterdump include the following [flags](https://github.com/DigitalPebble/behemoth/wiki/Mahout-Commands-for-Different-Processing-Steps)
- 
 
-**Seqdumper:**
 
-Here, there is a direct mapping between _Key_ (Cluster ID) and file ID, which makes it easier to relate a file to its cluster.
 
-[Scripts to extract document/cluster mapping](https://github.com/DigitalPebble/behemoth/wiki/Mahout-ID-Extraction-Scripts)
+### ClusterDocumentIDdumper
 
->./bin/mahout seqdumper -i "path to points directory"+/clusteredPoints/part-m-00000 > cluster-points-test.txt  
+In order to map documents to their cluster ID, run: 
 
-(here the .txt files are saved locally on hdfs)
+> ./bin/hadoop jar ./behemoth-mahout*job.jar com.digitalpebble.behemoth.mahout.util.ClusterDocIDDumper -i  .../clusteredPoints -o cluster-mapping
 
+which will produce a sequence file containing the mapping.
 
