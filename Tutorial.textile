@@ -76,6 +76,11 @@ The Tika module in Behemoth uses the Apache Tika library to extract the text fro
 bc. ./bin/hadoop jar ./behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.TikaDriver 
 -i "path to previous output from the CorpusGenerator" -o "path to output file"
 
+Intermediately, one can extract the documents from the seq.-file that have been filtered etc. for inspection: 
+
+bc. hadoop jar ./behemoth-core*job.jar com.digitalpebble.behemoth.util.ContentExtractor -i seq-directory/ -o seqdirectory-output
+
+
 h2. Document Filtering on Mime Type, URL...
 
 This module allows post-Tika- filtering of documents in the corpus based on regular expressions.
@@ -87,8 +92,13 @@ bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.C
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusFilter 
 -D document.filter.url.keep=.+333.* -i tikaCorpus -o tikaCorpus-333
 
+bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusFilter   -D document.filter.md.keep.label=contract -i textcorpusTika -o textcorpusTika-contracts
 
+For this last filter it's also possible to skip a label, by replacing "document.filter.md.keep.label" with
+"document.filter.md.skip.label".
 
+If you apply more than one filter you can control the mode with "document.filter.md.mode"='OR'/'AND', where 
+'OR' will keep or skip the document, if any filter matches and 'AND' if all constraints match. 
 h2. Processing with GATE 
 
 The zipped GATE application must then be pushed onto the distributed filesystem with 
