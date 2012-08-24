@@ -44,5 +44,8 @@ In order to map documents to their cluster ID, run:
 
 > ./bin/hadoop jar ./behemoth-mahout*job.jar com.digitalpebble.behemoth.mahout.util.ClusterDocIDDumper -i  .../clusteredPoints -o cluster-mapping
 
-which will produce a sequence file containing the mapping.
+which will produce a sequence file containing the mapping, that can be extracted using: 
+
+> hadoop fs -text "sequence-file" > "output-file"
+
 
