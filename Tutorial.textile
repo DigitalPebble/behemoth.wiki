@@ -81,7 +81,8 @@ h2. Language Identification & Document Filtering on Language ID
 
 The document language can be identified by running: 
 
-bc. (1) hadoop jar ./behemoth-lang*job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver -i corpusTika -o corpusTika-lang
+bc. (1) hadoop jar ./behemoth-lang*job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver 
+-i corpusTika -o corpusTika-lang
 
 Having detected the language, one can filter on a specific language ID and discard the remainder: 
 
@@ -205,7 +206,7 @@ bc. ./bin/hadoop jar ./behemoth-mahout.job com.digitalpebble.behemoth.mahout.Spa
  -i "previous output" -o "target output path" --typeToken Token --featureName string
 
 options:
-"- wf tf"   for creating term-frequency based weighing
+"- wf tf"   for creating term-frequency based weighting
 
 "--namedVector" to be able to extract cluster/document-mapping at a later stage
 
