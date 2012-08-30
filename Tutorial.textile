@@ -81,11 +81,12 @@ h2. Language Identification & Document Filtering on Language ID
 
 The document language can be identified by running: 
 
- bc. (1) hadoop jar ./behemoth-lang*job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver -i corpusTika -o corpusTika-lang
+bc. (1) hadoop jar ./behemoth-lang*job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver -i corpusTika -o corpusTika-lang
 
 Having detected the language, one can filter on a specific language ID and discard the remainder: 
 
-bc. (2) hadoop jar ./behemoth-lang*-SNAPSHOT-job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver -D document.filter.md.keep.lang=en -i corpusTika-lang -o corpusTika-EN 
+bc. (2) hadoop jar ./behemoth-lang*-SNAPSHOT-job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver 
+-D document.filter.md.keep.lang=en -i corpusTika-lang -o corpusTika-EN 
 
 OR only skip a specific language, by running the same command with: 
 
