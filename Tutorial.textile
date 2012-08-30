@@ -77,6 +77,21 @@ bc. ./bin/hadoop jar ./behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.T
 -i "path to previous output from the CorpusGenerator" -o "path to output file"
 
 
+h2. Language Identification & Document Filtering on Language ID
+
+The document language can be identified by running: 
+
+(1) bc. hadoop jar ./behemoth-lang*job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver -i corpusTika -o corpusTika-lang
+
+Having detected the language, one can filter on a specific language ID and discard the remainder: 
+
+(2) bc. hadoop jar ./behemoth-lang*-SNAPSHOT-job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver -D document.filter.md.keep.lang=en -i corpusTika-lang -o corpusTika-EN 
+
+OR only skip a specific language, by running the same command with: 
+bc. -D document.filter.md.skip.lang=en
+
+The first step here is optional, but shows the distribution in the corpus. 
+
 h2. Document Filtering on Mime Type, URL... & intermediate document extraction
 
 The core module allows post-Tika- filtering of documents in the corpus based on regular expressions.
