@@ -1,0 +1,12 @@
+
+bc. behemoth-language-id*job.jar 
+
+For simple processing with language id: 
+
+bc. usage: 
+hadoop jar ./behemoth-lang*job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver -i Tika-corpus -o Tikacorpus-lang
+
+For processing & filtering on a specific language
+: 
+bc. usage:
+hadoop jar behemoth-lang*-SNAPSHOT-job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver -D document.filter.md.keep.lang=en -i Tika-corpus -o Tikacorpus-EN
