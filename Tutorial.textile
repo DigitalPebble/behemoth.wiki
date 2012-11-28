@@ -22,9 +22,7 @@ com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl"
 
 Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.
 
-We will need to generate job files for the Tika, GATE and UIMA modules. This is done by calling 'ant job' from the module directories (e.g behemoth/modules/gate) which will generate a file behemoth-.job in the corresponding build directory. We'll assume that these job files have been copied to the Hadoop directory for the sake of simplicity.
-So, assuming your are at the hadoop root directory and all behemoth-.job.jars are in this one as well.
-The respective jars for "core", "gate"... are normally located at /behemoth/*/target, substituting the module for *, as in "/behemoth/tika/target", that were generated following these "instructions":behemothcompilation.
+We will need to generate job files for the Tika, GATE and UIMA modules. "Compiling Behemoth":https://github.com/DigitalPebble/behemoth/wiki/behemothcompilation is done with Maven and will generates a file behemoth-.job.jar in the /target directory of each module. For simplicity you should make sure that the hadoop command has been set in the Path and can be called from anywhere then use the behemoth script in the root dir.
 
 h2. Generating the corpus
  
