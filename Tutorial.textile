@@ -30,8 +30,6 @@ The first step is to convert a set of documents to a Behemoth corpus :
 
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
 -i "path to corpus" -o "path for output file"
-(./bin/hadoop jar ./behemoth-gate*-job.jar com.digitalpebble.behemoth.gate.GATECorpusGenerator 
--i "path to corpus" -o "path for output file")
 
 Use the --recurse option if you want CorpusGenerator to process the input path recursively e.g.
 
