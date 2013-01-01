@@ -2,10 +2,12 @@
 
 Core commands are found in `behemoth-core.job`.
 
-    usage: com.digitalpebble.behemoth.util.CorpusGenerator <localdir> <outputDFSdir> [--recurse]
+    usage: com.digitalpebble.behemoth.util.CorpusGenerator -i <localdir> -o <outputDFSdir> [--recurse] [--unpack]
     <localdir>            The input path on the local filesystem
     <outputDFSDIR>        The output path on HDFS
     --recurse             Process the input path recursively
+    --unpack              Unpack archives
+    --metadata              Add document metadata separated by semicolon e.g. -md source=internet;label=public"
 
 CorpusGenerator is used to ingest a corpus of documents on the local filesystem as a collection of Behemoth documents stored in a SequenceFile on HDFS. 
 
