@@ -9,4 +9,6 @@ Tika commands are found in `behemoth-tika.job`.
 
 Parses the Behemoth corpus using [Tika](http://tika.apache.org).
 
+The boolean parameter `tika.convert.markup` can be used to deactivate the conversion of the original markup (e.g. HTML tags) into annotations. 
+
 [[Behemoth Modules]] | [[Home]]
