@@ -1,7 +1,7 @@
 Mahout commands are found in `behemoth-mahout.job`.
 
     usage: com.digitalpebble.behemoth.mahout.SparseVectorsFromBehemoth
-    -i <input> -o <output> -t <typeToken> -f <featureName> 
+    -i <input> -o <output> -t <typeToken> -f <featureName> --analyzerName <analyzerName> 
     [--minSupport <minSupport> --chunkSize <chunkSize>   --minDF <minDF>       
     --maxDFPercent <maxDFPercent> --weight <weight> --norm <norm> --minLLR <minLLR> 
     --numReducers <numReducers> --maxNGramSize <ngramSize> --overwrite --help       
@@ -11,7 +11,8 @@ Mahout commands are found in `behemoth-mahout.job`.
                                         Value: 2                                  
     --typeToken (-t) typeToken          The annotation type for Tokens            
     --featureName (-f) featureName      The name of the feature containing the    
-                                        token values                              
+                                        token values 
+    --analyzerName (-a) analyzerName    The class name of the Lucene Analyzer                                                                                      
     --chunkSize (-chunk) chunkSize      The chunkSize in MegaBytes. 100-10000 MB  
     --output (-o) output                The output directory                      
     --input (-i) input                  input dir containing the documents in     
