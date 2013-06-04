@@ -6,4 +6,4 @@
 
 "Papers and talks":https://github.com/DigitalPebble/behemoth/wiki/Papers,-Blogs-and-Talks
 
-"Powered By":PoweredBy
+"Powered By":https://github.com/DigitalPebble/behemoth/wiki/Users
