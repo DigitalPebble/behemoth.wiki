@@ -191,8 +191,7 @@ bc. ./bin/hadoop jar ./behemoth-uima*job.jar com.digitalpebble.behemoth.uima.UIM
 
 Again, the content of the corpus can be checked with : 
 
-bc. ./bin/hadoop jar ./behemoth-gate*job.jar com.digitalpebble.behemoth.util.CorpusReader -i "previous output from Uima" 
-e.g. ./bin/hadoop jar ./behemoth-gate*job.jar com.digitalpebble.behemoth.util.CorpusReader -i /data/behemothcorpus-2
+bc. e.g. ./bin/hadoop jar ./behemoth-gate*job.jar com.digitalpebble.behemoth.util.CorpusReader -i /data/behemothcorpus-2 -a 
 
 h2. Generating Mahout Vectors
 
