@@ -2,8 +2,8 @@ h1. Tutorial
 
 h2. Prerequisites
 
-First install and configure Hadoop following: https://hadoop.apache.org/docs/r0.23.6/hadoop-project-dist/hadoop-common/SingleCluster.html
-
+First install and configure Hadoop following:
+ "Hadoop Set-up":https://hadoop.apache.org/docs/r0.23.6/hadoop-project-dist/hadoop-common/SingleCluster.html
 In your hadoop installation folder, add the following property to _hdfs-site.xml_ in 
 subfolder: hadoop_install/conf (to prevent _logs directories to be generated within the output of the Behemoth jobs):
 
