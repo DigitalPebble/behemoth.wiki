@@ -28,8 +28,7 @@ the core module:
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
 -i "path to corpus" -o "path for output file"
 
-N.B. directory path's should be qualified like file:/path/to/directory, e.g. 
-_file:///home/carmen/data/_
+N.B. directory path's should be qualified like file:/path/to/directory, e.g. _file:///home/carmen/data/_.
 
 Use the _recurse_ option if you want CorpusGenerator to process the input path recursively e.g.
 
