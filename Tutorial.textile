@@ -1,37 +1,37 @@
-h1. Tutorial
+h1. Behemoth Module Tutorial
 
 h2. Prerequisites
 
-First install and configure Hadoop following:
- "Hadoop Set-up":https://hadoop.apache.org/docs/r0.23.6/hadoop-project-dist/hadoop-common/SingleCluster.html
-In your hadoop installation folder, add the following property to _hdfs-site.xml_ in 
-subfolder: hadoop_install/conf (to prevent _logs directories to be generated within the output of the Behemoth jobs):
+First install and configure Hadoop e.g. single node setup following: "Hadoop  set-up":https://hadoop.apache.org/docs/r0.23.6/hadoop-project-dist/hadoop-common/SingleCluster.html .
+
+Then in your hadoop installation folder, add the following property to _hdfs-site.xml_ in subfolder: conf (to prevent _logs directories to be generated within the output of the Behemoth jobs):
 
 pre. <property>
     <name>hadoop.job.history.user.location</name>
     <value>none</value>
-  </property>  
+  </property> 
+
+For Hadoop 0.20.x you may need to specify the following in _hadoop-env.sh_ (make sure, it's all in one line):
+
+bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl" 
 
 You will also need to download and compile Behemoth following these "instructions":behemothcompilation.
+As part of compiling Behemoth, we will need to generate job files for the Tika, GATE and UIMA... modules. Compiling is done with Maven and will generates a file, _behemoth-module-.job.jar_, in the /target directory of each module. For ease of usage, you should make sure that the hadoop command has been set in the Path and can be called from anywhere, i.e. set $HADOOP__HOME globally to point to your hadoop installation folder.
 
-For Hadoop 0.20.x you may need to specify in hadoop-env.sh (all in one line):
-
-bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl"
-
-Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.
-
-We will need to generate job files for the Tika, GATE and UIMA modules. "Compiling Behemoth":https://github.com/DigitalPebble/behemoth/wiki/behemothcompilation is done with Maven and will generates a file behemoth-.job.jar in the /target directory of each module. For simplicity you should make sure that the hadoop command has been set in the Path and can be called from anywhere then use the behemoth script in the root dir.
+*Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.*
 
 h2. Generating the corpus
  
-The first step is to convert a set of documents to a Behemoth corpus : 
+The first step is to convert a set of documents to a Behemoth corpus by using the CorpusGenerator in
+the core module: 
 
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
 -i "path to corpus" -o "path for output file"
 
-N.B. directory path's should be qualified like file:/path/to/directory
+N.B. directory path's should be qualified like file:/path/to/directory, e.g. 
+_file:///home/carmen/data/_
 
-Use the --recurse option if you want CorpusGenerator to process the input path recursively e.g.
+Use the _recurse_ option if you want CorpusGenerator to process the input path recursively e.g.
 
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
 -i "path to corpus" -o "path for output file" --recurse
