@@ -2,21 +2,22 @@ h1. Behemoth Module Tutorial
 
 h2. Prerequisites
 
-First install and configure Hadoop e.g. single node setup following: "Hadoop  set-up":https://hadoop.apache.org/docs/r0.23.6/hadoop-project-dist/hadoop-common/SingleCluster.html .
+For this tutorial we need to download and configure both *Hadoop* and *Behemoth*.
+As a first step, install and configure Hadoop, e.g. in single node setup following: "Hadoop  set-up":https://hadoop.apache.org/docs/r0.23.6/hadoop-project-dist/hadoop-common/SingleCluster.html.
 
-Then in your hadoop installation folder, add the following property to _hdfs-site.xml_ in subfolder: conf (to prevent _logs directories to be generated within the output of the Behemoth jobs):
+Then in your new hadoop installation folder, add the following property to _hdfs-site.xml_ (probably to be found in subfolder: _/conf_) in order to prevent _logs directories to be generated within the output of the Behemoth jobs:
 
 pre. <property>
     <name>hadoop.job.history.user.location</name>
     <value>none</value>
   </property> 
 
-For Hadoop 0.20.x you may need to specify the following in _hadoop-env.sh_ (make sure, it's all in one line):
+For Hadoop 0.20.x you may need to specify the following in _hadoop-env.sh_ (make sure, it's all on one line):
 
 bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl" 
 
 You will also need to download and compile Behemoth following these "instructions":behemothcompilation.
-As part of compiling Behemoth, we will need to generate job files for the Tika, GATE and UIMA... modules. Compiling is done with Maven and will generates a file, _behemoth-module-.job.jar_, in the /target directory of each module. For ease of usage, you should make sure that the hadoop command has been set in the Path and can be called from anywhere, i.e. set $HADOOP__HOME globally to point to your hadoop installation folder.
+As part of compiling Behemoth, we will need to generate job files for the Tika, GATE and UIMA... modules. Compiling is done with Maven and will generates a file: _behemoth-module-.job.jar_ , in the /target directory of each module. For ease of usage, you should make sure that the hadoop command has been set in the Path and can be called from anywhere, i.e. set $HADOOP__HOME globally to point to your hadoop installation folder.
 
 *Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.*
 
