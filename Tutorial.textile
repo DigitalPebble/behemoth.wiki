@@ -27,19 +27,19 @@ The first step is to convert a set of documents into a Behemoth corpus by using 
 the core module. The class returns a sequence file of Behemoth documents which can then be further 
 processed using the other modules.
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
+bc. hadoop jar core/target/behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
 -i "path to corpus" -o "path for output file"
 
 *N.B.* directory path's should be qualified like file:/path/to/directory, e.g. _file:///home/carmen/data/_.
 
 Use the _recurse_ option if you want CorpusGenerator to process the input path recursively e.g.
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
+bc. hadoop jar core/target/behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
 -i "path to corpus" -o "path for output file" --recurse
 
 *Note:* The same can be done using any of the job files generated above as it is implemented in the core module which all modules: gate, tika or uima depend on. Practically, this means that you could also have called it using, for instance, the behemoth-gate.jar, as in: 
 
-bc. ./bin/hadoop jar ./behemoth-core*job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
+bc. hadoop jar gate/target/behemoth-gate*job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
 -i "path to corpus" -o "path for output file"
 
 In the rest of the document we will use the job files instead as they contain the dependencies that the modules require. The reason why it worked with the behemoth-core.jar is that it does not have any dependencies (apart from the Hadoop libs).
@@ -49,7 +49,7 @@ h3. Inspecting The Corpus
 Again, using another Behemoth core utility: the CorpusReader, we can have a look at the content of the  
 produced sequence file. The following command displays all the content in the  Behemoth corpus:
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
+bc. hadoop jar core/target/behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
 -i "path to generated Corpus"
 
 returns: 
@@ -69,14 +69,14 @@ pre. -a,--displayAnnotations   display annotations in output
 
 For instance, setting _-c_ causes the display of the first 200 characters of byte content.
 
-bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
+bc. hadoop jar core/target/behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
 -i "path to generated Corpus" -c
 
 *Note:* At this stage, the text contained in the documents has not yet been extracted from the original format and similarly, neither the content type has not been identified nor are there any annotations for the documents yet.
 
 h2. Text Extraction and Mime-type Identification with the Tika Module
 
-The Tika module in Behemoth uses the Apache Tika library to extract the text from the documents in a Behemoth sequence file and identify their mime-type.
+The *Tika* module in Behemoth uses the Apache Tika library to extract the text from the documents in a Behemoth sequence file and identify their mime-type.
 
 bc. ./bin/hadoop jar ./behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.TikaDriver 
 -i "path to previous output from the CorpusGenerator" -o "path to output file"
