@@ -37,14 +37,15 @@ Use the _recurse_ option if you want CorpusGenerator to process the input path r
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
 -i "path to corpus" -o "path for output file" --recurse
 
-Note : The same can be done using any of the job files generated above as it is implemented in the core module which all modules: gate, tika or uima depend on. Practically, this means that you could also have called it using, for instance, the behemoth-gate.jar, as in: 
+*Note:* The same can be done using any of the job files generated above as it is implemented in the core module which all modules: gate, tika or uima depend on. Practically, this means that you could also have called it using, for instance, the behemoth-gate.jar, as in: 
 
 bc. ./bin/hadoop jar ./behemoth-core*job.jar com.digitalpebble.behemoth.util.CorpusGenerator 
 -i "path to corpus" -o "path for output file"
 
 In the rest of the document we will use the job files instead as they contain the dependencies that the modules require. The reason why it worked with the behemoth-core.jar is that it does not have any dependencies (apart from the Hadoop libs).
 
- We can then have a look at the content of the SequenceFile using 
+Again, using another Behemoth core utility: the CorpusReader, we can have a look at the content of the  
+produced sequence file: 
 
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
 -i "path to previous output file"
