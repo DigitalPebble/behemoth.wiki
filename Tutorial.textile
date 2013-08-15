@@ -121,6 +121,7 @@ bc. (3) hadoop jar core/target/behemoth-core-*-job.jar com.digitalpebble.behemot
 -D document.filter.md.keep.label=contract -i textcorpusTika -o textcorpusTika-contracts
 
 For the last filter it's also possible to skip a label, by replacing "document.filter.md.keep.label" with
+
 "document.filter.md.skip.label".
 
 h3. Controlling Multiple Filters
@@ -131,18 +132,20 @@ bc. document.filter.md.mode=OR  document.filter.md.mode=AND
 
 h3. Intermediate Document Extraction 
 
-Intermediately, one can extract the documents from the seq.-file that have been filtered etc. for inspection: 
+Intermediately, one can extract the documents from the sequence file that have been filtered etc. for inspection: 
 
-bc. hadoop jar ./behemoth-core*job.jar com.digitalpebble.behemoth.util.ContentExtractor -i seq-directory -o seqdirectory-output
-
+bc. hadoop jar core/target/behemoth-core*job.jar com.digitalpebble.behemoth.util.ContentExtractor -i seq-directory -o seqdirectory-output
 
 h2. Processing with GATE 
 
-The zipped GATE application must then be pushed onto the distributed filesystem with 
+h3. Prerequisites
 
-bc. ./bin/hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
+For this step, the zipped GATE application must be pushed onto the distributed filesystem by copying
+the file from your local file system onto the hdfs. 
 
-If you haven't done so already, create a file behemoth-site.xml file in your Hadoop/conf directory and add the following properties
+bc. hadoop fs -copyFromLocal /mylocalpath/ANNIE.zip /apps/ANNIE.zip
+
+In case, you haven't done so already, create a file behemoth-site.xml file in your Hadoop/conf directory and add the following properties:
 
 pre. <property>
   <name>gate.annotationset.input</name>
@@ -175,20 +178,23 @@ pre. <property>
  processing with GATE </description>
 </property>
 
-you can then call 
+h3. Processing 
 
-bc. ./bin/hadoop jar ./behemoth-gate*job.jar com.digitalpebble.behemoth.gate.GATEDriver 
+bc. hadoop jar gate/target/behemoth-gate*job.jar com.digitalpebble.behemoth.gate.GATEDriver 
  "input path" "target output path" /apps/ANNIE.zip
-e.g. ./bin/hadoop jar ./behemoth-gate*job.jar com.digitalpebble.behemoth.gate.GATEDriver 
+e.g. hadoop jar gate/target/behemoth-gate*job.jar com.digitalpebble.behemoth.gate.GATEDriver 
  /data/behemothcorpus /data/behemothcorpus-2 /apps/ANNIE.zip
 
 h2. Processing with UIMA
 
-The procedure is very similar for UIMA, first generate a job file for the UIMA module, then copy the pear file to HDFS
+h3. Prerequisites
 
-bc. ./bin/hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer.pear /apps/WhitespaceTokenizer.pear
+The procedure is very similar for UIMA, where you first generate a job file for the UIMA module and then copy the pear file to HDFS: 
 
-This time the parameters in behemoth-site.xml to specify are 
+bc. hadoop fs -copyFromLocal /mylocalpath/WhitespaceTokenizer.pear /apps/WhitespaceTokenizer.pear
+
+
+The parameters in behemoth-site.xml to specify are: 
 
 pre. <property>
   <name>uima.annotations.filter</name>
@@ -203,12 +209,16 @@ pre. <property>
   </description>
 </property>
 
-bc. ./bin/hadoop jar ./behemoth-uima*job.jar com.digitalpebble.behemoth.uima.UIMADriver
+h3. Processing
+
+bc. hadoop jar uima/target/behemoth-uima*job.jar com.digitalpebble.behemoth.uima.UIMADriver
  /data/behemothcorpus /data/behemothcorpus-2 /apps/WhitespaceTokenizer.pear
 
-Again, the content of the corpus can be checked with : 
 
-bc. e.g. ./bin/hadoop jar ./behemoth-gate*job.jar com.digitalpebble.behemoth.util.CorpusReader -i /data/behemothcorpus-2 -a 
+Again, the content of the corpus can be checked by using the CorpusReder: 
+
+bc. e.g. hadoop jar core/target/behemoth-core*job.jar com.digitalpebble.behemoth.util.CorpusReader -i /data/behemothcorpus-2 -a 
+
 
 h2. Generating Mahout Vectors
 
