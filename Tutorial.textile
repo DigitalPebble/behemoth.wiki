@@ -47,30 +47,34 @@ In the rest of the document we will use the job files instead as they contain th
 h3. Inspecting The Corpus
 
 Again, using another Behemoth core utility: the CorpusReader, we can have a look at the content of the  
-produced sequence file. The following command displays all the Behemoth document from the behemothcorpus:
+produced sequence file. The following command displays all the content in the  Behemoth corpus:
 
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
--i "path to previous output file"
+-i "path to generated Corpus"
 
+returns: 
 
 pre. url: file:/localPath/corpus/somedocument.rtf
 contentType: 
 metadata: null
 Annotations:
 
-You can also use the parameter -showBinaryContent
+Additionally, there are a couple of flags, that allow displaying more information, 
+that can be added to the above basic command.
+ 
+pre. -a,--displayAnnotations   display annotations in output
+ -c,--displayContent       display binary content in output
+ -m,--displayMetadata      display metadata in output
+ -t,--displayText          display text in output
+
+For instance, setting _-c_ causes the display of the first 200 characters of byte content.
 
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
--i "path to previous output file" -c
+-i "path to generated Corpus" -c
 
-to display the first 200 characters of the byte content, which is not very useful for binary formats such as pdf or doc. 
+At this stage, the text contained in the documents has not yet been extracted from the original format, neither has the content type been identified and nor are there any annotations for the documents yet.
 
-
-
-
-At this stage the text of the documents have not yet been extracted from the original format, the content type has not been identified and we don't have any annotations for the documents.
-
-h2. Text Extraction and Mime-type identification with the Tika Module
+h2. Text Extraction and Mime-type Identification with the Tika Module
 
 The Tika module in Behemoth uses the Apache Tika library to extract the text from the documents in a Behemoth sequence file and identify their mime-type.
 
