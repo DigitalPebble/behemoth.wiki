@@ -72,7 +72,7 @@ For instance, setting _-c_ causes the display of the first 200 characters of byt
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
 -i "path to generated Corpus" -c
 
-At this stage, the text contained in the documents has not yet been extracted from the original format, neither has the content type been identified and nor are there any annotations for the documents yet.
+*Note:* At this stage, the text contained in the documents has not yet been extracted from the original format and similarly, neither the content type has not been identified nor are there any annotations for the documents yet.
 
 h2. Text Extraction and Mime-type Identification with the Tika Module
 
