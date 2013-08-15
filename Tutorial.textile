@@ -21,7 +21,7 @@ As part of compiling Behemoth, we will need to generate job files for the Tika, 
 
 *Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.*
 
-h2. Generating the corpus
+h2. Generating A Corpus
  
 The first step is to convert a set of documents into a Behemoth corpus by using the CorpusGenerator in
 the core module. The class returns a sequence file of Behemoth documents which can then be further 
@@ -44,6 +44,7 @@ bc. ./bin/hadoop jar ./behemoth-core*job.jar com.digitalpebble.behemoth.util.Cor
 
 In the rest of the document we will use the job files instead as they contain the dependencies that the modules require. The reason why it worked with the behemoth-core.jar is that it does not have any dependencies (apart from the Hadoop libs).
 
+h3. Inspecting The Corpus
 Again, using another Behemoth core utility: the CorpusReader, we can have a look at the content of the  
 produced sequence file: 
 
