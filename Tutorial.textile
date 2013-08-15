@@ -45,13 +45,13 @@ bc. ./bin/hadoop jar ./behemoth-core*job.jar com.digitalpebble.behemoth.util.Cor
 In the rest of the document we will use the job files instead as they contain the dependencies that the modules require. The reason why it worked with the behemoth-core.jar is that it does not have any dependencies (apart from the Hadoop libs).
 
 h3. Inspecting The Corpus
+
 Again, using another Behemoth core utility: the CorpusReader, we can have a look at the content of the  
-produced sequence file: 
+produced sequence file. The following command displays all the Behemoth document from the behemothcorpus:
 
 bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.CorpusReader 
 -i "path to previous output file"
 
-This command displays all the BehemothDocument from the behemothcorpus sequence file
 
 pre. url: file:/localPath/corpus/somedocument.rtf
 contentType: 
@@ -64,6 +64,9 @@ bc. ./bin/hadoop jar ./behemoth-core-*-job.jar com.digitalpebble.behemoth.util.C
 -i "path to previous output file" -c
 
 to display the first 200 characters of the byte content, which is not very useful for binary formats such as pdf or doc. 
+
+
+
 
 At this stage the text of the documents have not yet been extracted from the original format, the content type has not been identified and we don't have any annotations for the documents.
 
