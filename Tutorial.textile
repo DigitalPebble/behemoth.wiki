@@ -74,29 +74,33 @@ bc. hadoop jar core/target/behemoth-core-*-job.jar com.digitalpebble.behemoth.ut
 
 *Note:* At this stage, the text contained in the documents has not yet been extracted from the original format and similarly, neither the content type has not been identified nor are there any annotations for the documents yet.
 
-h2. Text Extraction and Mime-type Identification with the Tika Module
+h3. Tika Module - Text Extraction and Mime-type Identification
 
-The *Tika* module in Behemoth uses the Apache Tika library to extract the text from the documents in a Behemoth sequence file and identify their mime-type.
+The *Tika* module in Behemoth uses the Apache Tika library to extract the text from the documents into a Behemoth sequence file. It offers  a variety of identification and filtering options. 
 
-bc. ./bin/hadoop jar ./behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.TikaDriver 
+The following step of extracting the text is the least that is necessary to work with
+the content or process it any further. The basic command for this step is:
+
+bc. hadoop jar tika/target/behemoth-tika-*-job.jar com.digitalpebble.behemoth.tika.TikaDriver 
 -i "path to previous output from the CorpusGenerator" -o "path to output file"
 
 
-h2. Language Identification & Document Filtering on Language ID
+h3. Language Identification & Document Filtering on Language ID
 
-The document language can be identified by running: 
+Additionally, we can identify and inspect, for instance the type of different languages in the corpus by running:
 
-bc. (1) hadoop jar ./behemoth-lang*job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver 
+bc. hadoop jar language-id/target/behemoth-lang*job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver 
 -i corpusTika -o corpusTika-lang
 
-Having detected the language, one can filter on a specific language ID and discard the remainder: 
+Having detected the language, one can then filter on a specific language ID (in this case 'en' for English) and discard the remainder. (The exact distribution of languages in the corpus and their IDs can be inspected in the hadoop jobtracker of that specific job.)
 
-bc. (2) hadoop jar ./behemoth-lang*-SNAPSHOT-job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver 
+bc. hadoop jar language-id/target/behemoth-lang*-SNAPSHOT-job.jar com.digitalpebble.behemoth.languageidentification.LanguageIdDriver 
 -D document.filter.md.keep.lang=en -i corpusTika-lang -o corpusTika-EN 
 
-OR only skip a specific language, by running the same command with: 
-
+*Note:* Skipping a specific language, is done by running the same command with: 
 bc. -D document.filter.md.skip.lang=en
+
+
 
 The first step here is optional, but shows the distribution in the corpus. 
 
