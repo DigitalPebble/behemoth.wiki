@@ -235,4 +235,6 @@ For a full list of options, run the following:
 
 bc. hadoop jar mahout/target/behemoth-mahout*job.jar com.digitalpebble.behemoth.mahout.SparseVectorsFromBehemoth 
 
+*Note:* Another more complete example on clustering with Mahout, can be found "here":http://digitalpebble.blogspot.co.uk/2012_09_01_archive.html.
+
 Note : the command above works with Hadoop 0.21 only
