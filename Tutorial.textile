@@ -17,9 +17,18 @@ For Hadoop 0.20.x you may need to specify the following in _hadoop-env.sh_ (make
 bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl" 
 
 You will also need to download and compile Behemoth following these "instructions":behemothcompilation.
+
 As part of compiling Behemoth, we will need to generate job files for the Tika, GATE and UIMA... modules. Compiling is done with Maven and will generates a file: _behemoth-module-.job.jar_ , in the /target directory of each module. For ease of usage, you should make sure that the hadoop command has been set in the Path and can be called from anywhere, i.e. set $HADOOP__HOME globally to point to your hadoop installation folder.
 
-h2. Generating A Corpus
+h2. Behemoth script and configuration files
+
+You will find a script in the main directory of behemoth which simplify the calls to the Behemoth jobs. The examples below use the explicit form (hadoop jar etc...). In order to specify your own configuration via the behemoth-site.xml file, you can copy it to the $HADOOP/conf directory or leave it anywhere you want but do 
+
+export HADOOP_CONF_DIR=/data/behemoth
+
+prior to calling the script or the hadoop jar command. Alternatively you can also put it in core/src/main/resources/ and recompile behemoth so that it gets included in the job file.
+
+h2. Generating a corpus
  
 The first step is to convert a set of documents into a Behemoth corpus by using the CorpusGenerator in
 the core module. The class returns a sequence file of Behemoth documents which can then be further 
@@ -41,6 +50,8 @@ bc. hadoop jar gate/target/behemoth-gate*job.jar com.digitalpebble.behemoth.util
 -i "path to corpus" -o "path for output file"
 
 In the rest of the document we will use the job files instead as they contain the dependencies that the modules require. The reason why it worked with the behemoth-core.jar is that it does not have any dependencies (apart from the Hadoop libs).
+
+A simpler approach is to use the behemoth script and call './behemoth importer' with the same parameters as above.
 
 h3. Inspecting The Corpus
 
