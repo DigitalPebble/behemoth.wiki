@@ -19,8 +19,6 @@ bc. export HADOOP_OPTS="-server -Djavax.xml.parsers.DocumentBuilderFactory=com.s
 You will also need to download and compile Behemoth following these "instructions":behemothcompilation.
 As part of compiling Behemoth, we will need to generate job files for the Tika, GATE and UIMA... modules. Compiling is done with Maven and will generates a file: _behemoth-module-.job.jar_ , in the /target directory of each module. For ease of usage, you should make sure that the hadoop command has been set in the Path and can be called from anywhere, i.e. set $HADOOP__HOME globally to point to your hadoop installation folder.
 
-*Note that Behemoth relies on Hadoop's DistributedCache and won't run in local mode.*
-
 h2. Generating A Corpus
  
 The first step is to convert a set of documents into a Behemoth corpus by using the CorpusGenerator in
