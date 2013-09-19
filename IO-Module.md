@@ -1,7 +1,8 @@
 IO commands are found in `behemoth-io.job`.
 
-    usage: com.digitalpebble.behemoth.io.nutch.NutchSegmentConverter <segment> <output>
-    <segment>             The Nutch segment on HDFS.
+    usage: com.digitalpebble.behemoth.io.nutch.NutchSegmentConverterJob [-dir <segDir> | <segment>] <output>
+    <segDir>              Nutch segment directory
+    <segment>             individual segment
     <output>              The output path on HDFS.
 
 Converts a [Nutch](http://nutch.apache.org) segment into a Behemoth corpus.
