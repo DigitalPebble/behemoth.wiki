@@ -1,3 +1,5 @@
+Detects the language of a page using "http://code.google.com/p/language-detection/":http://code.google.com/p/language-detection/
+
 bc. behemoth-language-id*job.jar 
 
 For simple processing with language id: 
