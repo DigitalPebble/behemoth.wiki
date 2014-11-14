@@ -22,7 +22,9 @@ As part of compiling Behemoth, we will need to generate job files for the Tika, 
 
 h2. Behemoth script and configuration files
 
-You will find a script in the main directory of behemoth which simplify the calls to the Behemoth jobs. The examples below use the explicit form (hadoop jar etc...). In order to specify your own configuration via the behemoth-site.xml file, you can copy it to the $HADOOP/conf directory or leave it anywhere you want but do 
+You will find a script in the main directory of behemoth which simplifies the calls to the Behemoth jobs. The examples below use the explicit form (hadoop jar etc...). 
+
+In order to specify your own configuration via the behemoth-site.xml file, you can copy it to the $HADOOP/conf directory or leave it anywhere you want but do 
 
 export HADOOP_CONF_DIR=/data/behemoth
 
